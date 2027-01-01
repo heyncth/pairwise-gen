@@ -55,7 +55,7 @@
 
 ## Group D — Formatters and CLI commands
 
-- [ ] **CSV and Markdown formatters** — REQ-006, REQ-007
+- [x] **CSV and Markdown formatters** — REQ-006, REQ-007
   - steps: 1) implement `src/core/formatters/csv.ts` (RFC 4180 quoting, optional leading `id` column, declaration column order, `\n` endings); 2) implement `src/core/formatters/markdown.ts` (GFM table, escaping, optional `id`, summary line with covered/total/percent/cases/Cartesian/reduction/excluded); 3) unit tests for escaping, ids, determinism.
   - Acceptance: CSV output with comma/quote/newline values parses back to the original values per RFC 4180; `--include-id` adds `id` 1..n first column; Markdown escapes `|` and ends with the compact summary line; header order = declaration order.
   - verify: auto: `npm test -- formatters`
