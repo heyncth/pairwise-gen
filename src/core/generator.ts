@@ -15,6 +15,9 @@ function cartesian(parameters: Matrix["parameters"]): Record<string, string>[] {
 }
 
 export function generateCases(matrix: Matrix): TestCase[] {
+  if (matrix.constraints.length > 0) {
+    throw new Error("generator: constraints are not implemented yet (tracer bullet)");
+  }
   if (matrix.parameters.length !== matrix.strength) {
     throw new Error("generator: only strength == parameter count is implemented (tracer bullet)");
   }

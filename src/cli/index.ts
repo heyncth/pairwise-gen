@@ -11,6 +11,7 @@ function run(argv: string[]): void {
     allowPositionals: true,
     options: {
       format: { type: "string", short: "f", default: "table" },
+      strength: { type: "string", short: "t" },
     },
   });
   const [command, matrixPath] = positionals;
@@ -23,7 +24,9 @@ function run(argv: string[]): void {
   if (values.format !== "table") {
     throw new CliError(`format '${values.format}' is not implemented yet`);
   }
-  const matrix = validateMatrix(loadMatrixFile(matrixPath));
+  const strengthOverride =
+    values.strength === undefined ? undefined : Number(values.strength);
+  const matrix = validateMatrix(loadMatrixFile(matrixPath), strengthOverride);
   const cases = generateCases(matrix);
   process.stdout.write(formatTable(matrix.parameters, cases));
 }

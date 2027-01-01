@@ -21,7 +21,7 @@
 
 ## Group B — Core engine
 
-- [ ] **Strict input validation and error model** — REQ-001, REQ-007
+- [x] **Strict input validation and error model** — REQ-001, REQ-007
   - steps: 1) `MatrixValidationError` with `field`; 2) validate every rule in TDD § Input model (parameters/domains/duplicates/strength/unknown keys/constraint references); 3) normalize strength default and CLI override; 4) CLI catches validation errors → `pairgen: error: <message>` on stderr, exit 2, stdout empty; 5) load JSON files as well as YAML.
   - Acceptance: every invalid case in TESTING.md § Input validation fails with a message naming the field and library throws `MatrixValidationError`; valid YAML, JSON, and JS-object inputs produce equal normalized matrices; no output written on error.
   - verify: auto: `npm test -- validate`
