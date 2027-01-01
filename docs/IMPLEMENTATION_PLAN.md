@@ -14,7 +14,7 @@
   - Acceptance: `npm install` succeeds; build, typecheck, lint, test pass on skeleton; `node dist/cli/index.js` runs without module errors; `git config core.hooksPath` is `.githooks`; `python ./scripts/validate_ids.py` passes.
   - verify: auto: `npm run build && npm run typecheck && npm run lint && npm test && python ./scripts/validate_ids.py`
 
-- [ ] **Tracer bullet: YAML matrix → pairwise table on stdout** — REQ-001, REQ-002, REQ-006, REQ-007
+- [x] **Tracer bullet: YAML matrix → pairwise table on stdout** — REQ-001, REQ-002, REQ-006, REQ-007
   - steps: 1) define minimal types in `src/core/model.ts`; 2) load YAML in `src/cli/load.ts`; 3) implement minimal 2-parameter IPOG seed path in `src/core/generator.ts` (for 2 parameters, emit Cartesian rows in value order); 4) implement plain table formatter; 5) wire `pairgen generate <matrix>` with default format `table` to stdout; exit 2 on unreadable/invalid YAML.
   - Acceptance: a 2×2 YAML matrix produces a table with header `P1 P2` and all 4 rows; columns follow declaration order; second run gives identical output; missing file exits 2 with stderr message and empty stdout.
   - verify: runtime: `npm run build; node dist/cli/index.js generate <tmp-2x2.yaml>` prints 4 rows and exits 0; `node dist/cli/index.js generate missing.yaml` exits 2
