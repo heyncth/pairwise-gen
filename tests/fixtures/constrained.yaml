@@ -1,0 +1,29 @@
+name: constrained
+parameters:
+  OS:
+    - Windows
+    - macOS
+    - Linux
+  Browser:
+    - Chrome
+    - Firefox
+    - Safari
+  Plan:
+    - Free
+    - Pro
+    - Enterprise
+  Currency:
+    - USD
+    - VND
+constraints:
+  - exclude:
+      OS: Linux
+      Browser: Safari
+  - exclude:
+      OS: Windows
+      Browser: Safari
+  - require:
+      if:
+        Plan: Free
+      then:
+        Currency: USD

@@ -1,0 +1,11 @@
+parameters:
+  OS:
+    - Windows
+    - Linux
+  Browser:
+    - Chrome
+    - Safari
+constraints:
+  - exclude:
+      OS: Linux
+      Browser: IE

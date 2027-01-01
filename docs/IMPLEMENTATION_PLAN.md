@@ -82,7 +82,7 @@
 
 ## Group E — Acceptance regression
 
-- [ ] **Acceptance regression suite and final gate** — REQ-001, REQ-002, REQ-003, REQ-004, REQ-005, REQ-006, REQ-007, REQ-008, REQ-009, REQ-010, REQ-011
+- [x] **Acceptance regression suite and final gate** — REQ-001, REQ-002, REQ-003, REQ-004, REQ-005, REQ-006, REQ-007, REQ-008, REQ-009, REQ-010, REQ-011
   - steps: 1) add end-to-end tests for all PRD §7 acceptance criteria (≤ 12 cases 100% coverage; constraint acceptance; truncated CSV verify exit 1 plus uncovered list; twice-run byte-identical output; invalid constraint exit 2; empty lists / strength > params exit 2); 2) add fixtures under `tests/fixtures/`; 3) run full gate.
   - Acceptance: all acceptance tests pass; `npm run build`, `npm run typecheck`, `npm run lint`, `npm test`, and `python ./scripts/validate_ids.py` are clean.
   - verify: auto: `npm run build && npm run typecheck && npm run lint && npm test && python ./scripts/validate_ids.py`

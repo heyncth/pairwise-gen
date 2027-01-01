@@ -1,0 +1,8 @@
+strength: 4
+parameters:
+  OS:
+    - Windows
+    - Linux
+  Browser:
+    - Chrome
+    - Safari

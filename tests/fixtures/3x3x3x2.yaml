@@ -1,0 +1,17 @@
+name: checkout
+parameters:
+  OS:
+    - Windows
+    - macOS
+    - Linux
+  Browser:
+    - Chrome
+    - Firefox
+    - Safari
+  Plan:
+    - Free
+    - Pro
+    - Enterprise
+  Currency:
+    - USD
+    - VND
