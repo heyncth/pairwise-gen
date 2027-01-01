@@ -70,7 +70,7 @@
   - Acceptance: complete CSV and JSON suites exit 0; truncated suite exits 1 and lists every uncovered tuple; constraint-violating row or unknown value exits 1 with 0-based row index and reason; malformed JSON/CSV, missing `--cases`, missing file exit 2 with stderr; empty valid-header CSV exits 1.
   - verify: runtime: with built CLI, `node dist/cli/index.js verify <fixture.yaml> --cases <full.csv>` exits 0; same with `<truncated.csv>` exits 1 and prints uncovered pairs; `--cases <bad.json>` exits 2
 
-- [ ] **CLI stats command** — REQ-009
+- [x] **CLI stats command** — REQ-009
   - steps: 1) implement `pairgen stats <matrix> [--strength n]`; 2) run validate + generate + verify internally; 3) print Cartesian size, generated cases, reduction percent, total valid tuples, excluded tuples, coverage percent; exit 2 on invalid input.
   - Acceptance: stats output contains all six values matching JSON stats for the same input; `--strength` respected; invalid input exits 2; no cases printed.
   - verify: runtime: `node dist/cli/index.js stats <fixture.yaml>` exits 0 and prints the six stat lines matching the JSON stats output

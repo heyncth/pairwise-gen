@@ -136,6 +136,31 @@ function runVerify(args: string[]): number {
   return certificate.verified ? 0 : 1;
 }
 
+function runStats(args: string[]): void {
+  const { values, positionals } = parseArgs({
+    args,
+    allowPositionals: true,
+    options: {
+      strength: { type: "string", short: "t" },
+    },
+  });
+  const matrixPath = requireMatrixPath(positionals);
+  const matrix = validateMatrix(
+    loadMatrixFile(matrixPath),
+    parseStrength(values.strength),
+  );
+  const { stats } = createGenerationResult(matrix, generateCases(matrix));
+  const lines = [
+    `Cartesian product: ${stats.cartesianProduct}`,
+    `Generated cases: ${stats.generatedCases}`,
+    `Reduction: ${stats.reductionPercent}%`,
+    `Total valid tuples: ${stats.totalValidTuples}`,
+    `Excluded tuples: ${stats.excludedTuples}`,
+    `Coverage: ${stats.coveragePercent}%`,
+  ];
+  process.stdout.write(`${lines.join("\n")}\n`);
+}
+
 function run(argv: string[]): number {
   const [command, ...args] = argv;
   switch (command) {
@@ -144,6 +169,9 @@ function run(argv: string[]): number {
       return 0;
     case "verify":
       return runVerify(args);
+    case "stats":
+      runStats(args);
+      return 0;
     default:
       throw command === undefined
         ? new CliError("usage: pairgen generate <matrix>")
