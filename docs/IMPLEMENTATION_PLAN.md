@@ -65,7 +65,7 @@
   - Acceptance: JSON parses and matches GenerationResult shape; `--no-cert` removes only `certificate`; `-o file` writes file with empty stdout; unwritable path exits 2 with stderr message and no partial file; table output deterministic.
   - verify: auto: `npm test -- cli-json`
 
-- [ ] **CLI verify command** — REQ-008
+- [x] **CLI verify command** — REQ-008
   - steps: 1) parse `--cases` CSV (header must include every parameter, extra columns ignored, RFC 4180 parsing) and JSON shapes from TDD § Verify; 2) validate rows → `invalidCases`; 3) run verifier over valid rows; 4) print plain-text report with counts, uncovered tuple list, invalid row list; 5) exit 0/1/2 rules; malformed cases file exit 2.
   - Acceptance: complete CSV and JSON suites exit 0; truncated suite exits 1 and lists every uncovered tuple; constraint-violating row or unknown value exits 1 with 0-based row index and reason; malformed JSON/CSV, missing `--cases`, missing file exit 2 with stderr; empty valid-header CSV exits 1.
   - verify: runtime: with built CLI, `node dist/cli/index.js verify <fixture.yaml> --cases <full.csv>` exits 0; same with `<truncated.csv>` exits 1 and prints uncovered pairs; `--cases <bad.json>` exits 2

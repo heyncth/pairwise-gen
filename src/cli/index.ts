@@ -8,7 +8,8 @@ import { formatMarkdown } from "../core/formatters/markdown.js";
 import { formatTable } from "../core/formatters/table.js";
 import { generateCases } from "../core/generator.js";
 import { MatrixValidationError, validateMatrix } from "../core/validate.js";
-import { createGenerationResult } from "../core/verifier.js";
+import { createGenerationResult, verifyRows } from "../core/verifier.js";
+import { loadCasesFile } from "./cases.js";
 import { CliError, loadMatrixFile } from "./load.js";
 
 function writeFileAtomic(filePath: string, content: string): void {
@@ -31,9 +32,24 @@ function writeFileAtomic(filePath: string, content: string): void {
   }
 }
 
-function run(argv: string[]): void {
+function parseStrength(value: string | undefined): number | undefined {
+  return value === undefined ? undefined : Number(value);
+}
+
+function requireMatrixPath(positionals: string[]): string {
+  const [matrixPath] = positionals;
+  if (matrixPath === undefined) {
+    throw new CliError("missing matrix file path");
+  }
+  if (positionals.length > 1) {
+    throw new CliError(`unexpected argument '${positionals[1]}'`);
+  }
+  return matrixPath;
+}
+
+function runGenerate(args: string[]): void {
   const { values, positionals } = parseArgs({
-    args: argv,
+    args,
     allowPositionals: true,
     options: {
       format: { type: "string", short: "f", default: "table" },
@@ -43,16 +59,11 @@ function run(argv: string[]): void {
       "no-cert": { type: "boolean", default: false },
     },
   });
-  const [command, matrixPath] = positionals;
-  if (command !== "generate") {
-    throw new CliError("usage: pairgen generate <matrix>");
-  }
-  if (matrixPath === undefined) {
-    throw new CliError("missing matrix file path");
-  }
-  const strengthOverride =
-    values.strength === undefined ? undefined : Number(values.strength);
-  const matrix = validateMatrix(loadMatrixFile(matrixPath), strengthOverride);
+  const matrixPath = requireMatrixPath(positionals);
+  const matrix = validateMatrix(
+    loadMatrixFile(matrixPath),
+    parseStrength(values.strength),
+  );
   const result = createGenerationResult(matrix, generateCases(matrix));
   let output: string;
   switch (values.format) {
@@ -82,8 +93,67 @@ function run(argv: string[]): void {
   }
 }
 
+function runVerify(args: string[]): number {
+  const { values, positionals } = parseArgs({
+    args,
+    allowPositionals: true,
+    options: {
+      cases: { type: "string" },
+    },
+  });
+  const matrixPath = requireMatrixPath(positionals);
+  if (values.cases === undefined) {
+    throw new CliError("missing required option '--cases <file>'");
+  }
+  const matrix = validateMatrix(loadMatrixFile(matrixPath));
+  const rows = loadCasesFile(
+    values.cases,
+    matrix.parameters.map((parameter) => parameter.name),
+  );
+  const { stats, certificate } = verifyRows(matrix, rows);
+  const lines = [
+    `Coverage: ${stats.coveredTuples}/${stats.totalValidTuples} valid tuples (${stats.coveragePercent}%)`,
+    `Excluded: ${stats.excludedTuples}`,
+    `Invalid: ${certificate.invalidCases.length}`,
+  ];
+  if (certificate.uncoveredTuples.length > 0) {
+    lines.push("Uncovered tuples:");
+    for (const tuple of certificate.uncoveredTuples) {
+      lines.push(
+        tuple.parameters
+          .map((name, index) => `${name}=${tuple.values[index] ?? ""}`)
+          .join(", "),
+      );
+    }
+  }
+  if (certificate.invalidCases.length > 0) {
+    lines.push("Invalid cases:");
+    for (const invalid of certificate.invalidCases) {
+      lines.push(`case ${invalid.index}: ${invalid.reason}`);
+    }
+  }
+  process.stdout.write(`${lines.join("\n")}\n`);
+  return certificate.verified ? 0 : 1;
+}
+
+function run(argv: string[]): number {
+  const [command, ...args] = argv;
+  switch (command) {
+    case "generate":
+      runGenerate(args);
+      return 0;
+    case "verify":
+      return runVerify(args);
+    default:
+      throw command === undefined
+        ? new CliError("usage: pairgen generate <matrix>")
+        : new CliError(`unknown command '${command}'`);
+  }
+}
+
+let exitCode: number;
 try {
-  run(process.argv.slice(2));
+  exitCode = run(process.argv.slice(2));
 } catch (error) {
   if (error instanceof MatrixValidationError) {
     process.stderr.write(`pairgen: error: ${error.field}: ${error.message}\n`);
@@ -94,5 +164,6 @@ try {
   } else {
     process.stderr.write(`pairgen: error: ${String(error)}\n`);
   }
-  process.exitCode = 2;
+  exitCode = 2;
 }
+process.exitCode = exitCode;
