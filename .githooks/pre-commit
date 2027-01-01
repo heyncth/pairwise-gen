@@ -1,0 +1,13 @@
+#!/bin/sh
+set -e
+
+PY=python
+command -v python >/dev/null 2>&1 || PY=python3
+
+"$PY" ./scripts/validate_ids.py
+
+if [ -f package.json ]; then
+  npm test
+  npm run lint
+  npm run typecheck
+fi
