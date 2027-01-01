@@ -43,7 +43,7 @@
 
 ## Group C — Verifier and library API
 
-- [ ] **Independent verifier, stats, and certificate** — REQ-004
+- [x] **Independent verifier, stats, and certificate** — REQ-004
   - steps: 1) implement tuple enumeration in `src/core/verifier.ts` (declaration-order parameter subsets, domain-order values); 2) classify valid vs excluded via extendability; 3) map valid rows/cases to covered tuples; build `uncoveredTuples` and `invalidCases`; 4) implement stats math per TDD (rounding to 2 decimals, zero-valid-tuples edge); 5) wire generation result to call verifier.
   - Acceptance: verifier on truncated suites reports the exact uncovered tuples; invalid rows (missing param, unknown value, constraint violation) appear in `invalidCases` and cover nothing; `excludedTuples` matches brute-force; stats formulas match TESTING.md; `verified` true iff both lists empty; certificate in generation is `verified: true` for all valid fixtures.
   - verify: auto: `npm test -- verifier`
