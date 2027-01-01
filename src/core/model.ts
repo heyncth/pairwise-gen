@@ -28,6 +28,10 @@ export interface TestCase {
   values: Record<string, string>;
 }
 
+export type CaseInput =
+  | { id?: number; values: Record<string, string> }
+  | Record<string, string>;
+
 export interface CoverageStats {
   cartesianProduct: number;
   generatedCases: number;

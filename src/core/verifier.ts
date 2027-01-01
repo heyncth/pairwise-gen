@@ -57,17 +57,18 @@ type RowCheck =
 function checkRow(
   matrix: Matrix,
   engine: CompiledConstraints,
-  row: Record<string, unknown>,
+  row: unknown,
 ): RowCheck {
   if (row === null || typeof row !== "object" || Array.isArray(row)) {
     return { valid: false, reason: "case row must be an object" };
   }
+  const record = row as Record<string, unknown>;
   const values: Record<string, string> = {};
   for (const parameter of matrix.parameters) {
-    if (!(parameter.name in row) || row[parameter.name] === undefined) {
+    if (!(parameter.name in record) || record[parameter.name] === undefined) {
       return { valid: false, reason: `missing parameter '${parameter.name}'` };
     }
-    const raw = row[parameter.name];
+    const raw = record[parameter.name];
     if (typeof raw !== "string") {
       return {
         valid: false,
@@ -90,7 +91,7 @@ function checkRow(
 
 export function verifyRows(
   matrix: Matrix,
-  rows: ReadonlyArray<Record<string, unknown>>,
+  rows: ReadonlyArray<unknown>,
 ): VerificationResult {
   const engine = compileConstraints(matrix);
   const allIndices = matrix.parameters.map((_, index) => index);
