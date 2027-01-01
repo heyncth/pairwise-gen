@@ -9,7 +9,7 @@
 
 ## Group A — Tracer bullet (one path end-to-end)
 
-- [ ] **Bootstrap package and tooling** — REQ-011, REQ-010
+- [x] **Bootstrap package and tooling** — REQ-011, REQ-010
   - steps: 1) create `package.json` (`name: pairwise-gen`, `type: module`, `engines.node >= 20`, `bin: { pairgen: "dist/cli/index.js" }`, `exports` for ESM import + CJS require + types, scripts `build` (tsup), `test` (`vitest run`), `lint` (`eslint .`), `typecheck` (`tsc --noEmit`), dependency `yaml`, devDeps typescript/tsup/vitest/eslint/typescript-eslint); 2) add `tsconfig.json` strict, `tsup.config.ts` entries `src/index.ts` + `src/cli/index.ts` dual format + dts + shebang for CLI; 3) add eslint flat config and `.gitignore` (`node_modules/`, `dist/`, `coverage/`); 4) create placeholder `src/index.ts`, `src/cli/index.ts` with shebang `#!/usr/bin/env node`, and one passing smoke test; 5) confirm `.githooks/pre-commit` runs validator + gates.
   - Acceptance: `npm install` succeeds; build, typecheck, lint, test pass on skeleton; `node dist/cli/index.js` runs without module errors; `git config core.hooksPath` is `.githooks`; `python ./scripts/validate_ids.py` passes.
   - verify: auto: `npm run build && npm run typecheck && npm run lint && npm test && python ./scripts/validate_ids.py`
