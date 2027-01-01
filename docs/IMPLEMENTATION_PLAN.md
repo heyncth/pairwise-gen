@@ -36,7 +36,7 @@
   - Acceptance: 3×3×3×2 unconstrained reaches 100% pairwise coverage, verified true, ≤ 12 cases; constrained fixtures emit zero violating rows and cover all valid pairs; oracle property test passes; all-rows-excluded yields empty cases with `totalValidTuples: 0`; every emitted row is complete and in-domain.
   - verify: auto: `npm test -- generator`
 
-- [ ] **Strength ≥ 3, determinism, performance** — REQ-002, REQ-010
+- [x] **Strength ≥ 3, determinism, performance** — REQ-002, REQ-010
   - steps: 1) confirm generator works for arbitrary `t ≥ 2` (3-way fixture); 2) write repeated-run byte-identical tests across all formats; 3) add 10×6 benchmark test (<100 ms for generate+verify, warm-up first); 4) add no-network/dependency check.
   - Acceptance: 3-way fixture covers every valid 3-tuple (verified by independent brute-force enumeration); repeated runs byte-identical; 10×6 `t=2` generate+verify under 100 ms in-process; runtime dependency list is only `yaml`; source imports no http/https/net modules.
   - verify: auto: `npm test -- determinism`
