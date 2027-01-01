@@ -23,7 +23,7 @@ CLI flags (node:util parseArgs) ──┘                  ▲                  
 | Test runner | Vitest | Confirmed tooling. Fast TS tests, CLI integration via child_process. | Jest + ts-jest, node:test |
 | Runtime dependency | `yaml` only | Confirmed. Required for YAML input; JSON/JS-object inputs use built-ins. | js-yaml, no YAML support, hand-written parser |
 | CLI arg parsing | Node built-in `util.parseArgs` | Zero extra dependency; covers flags/aliases needed here. | commander, yargs |
-| Lint | ESLint 9 flat config + typescript-eslint | Needed for the confirmed pre-commit `lint` gate. [ASSUMPTION: linter choice not explicitly locked; easy to swap] | oxlint, no lint step (rejected: pre-commit expects lint) |
+| Lint | ESLint 10 flat config + typescript-eslint | Needed for the confirmed pre-commit `lint` gate. [ASSUMPTION: linter choice not explicitly locked; easy to swap] | oxlint, no lint step (rejected: pre-commit expects lint) |
 | Validation gate | git hook `.githooks/pre-commit` (`core.hooksPath .githooks`) | Confirmed: hook only until a remote exists. Runs `validate_ids.py` + tests/lint/typecheck when `package.json` exists. | GitHub Actions workflow (deferred until remote), husky (extra dep) |
 
 ## Decision references

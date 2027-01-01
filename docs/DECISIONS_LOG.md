@@ -57,7 +57,7 @@
 
 ## D-006 — Tooling: Node ≥20, npm, tsup, Vitest, yaml
 - **Date:** 2027-01-01
-- **Decision:** Node ≥ 20, npm, strict TypeScript, tsup dual ESM+CJS build, Vitest tests, `yaml` as sole runtime dependency. ESLint 9 + typescript-eslint assumed for the lint gate.
+- **Decision:** Node ≥ 20, npm, strict TypeScript, tsup dual ESM+CJS build, Vitest tests, `yaml` as sole runtime dependency. ESLint 10 + typescript-eslint assumed for the lint gate.
 - **Status:** active
 - **Alternatives:** Jest, node:test, tsc dual build, js-yaml, commander/yargs.
 - **Reason:** Confirmed by user; minimal deps; zero-dep CLI parsing via built-in `util.parseArgs`.
