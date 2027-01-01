@@ -31,7 +31,7 @@
   - Acceptance: all constraint evaluation and extendability tests pass; `isExtendable` returns false when no completion is valid and true with a specific first valid completion otherwise; rules with unknown references never reach evaluation (validation rejects first).
   - verify: auto: `npm test -- constraints`
 
-- [ ] **General constraint-aware IPOG generator** — REQ-002, REQ-003
+- [x] **General constraint-aware IPOG generator** — REQ-002, REQ-003
   - steps: 1) process parameters stable-sorted by domain size descending (tie declaration order); 2) seed first `t` processing-order parameters, filter to extendable rows; 3) horizontal growth choosing max newly covered valid tuples per parameter with declaration-order tie-break; 4) vertical growth over uncovered valid tuples in deterministic enumeration order, filling remaining cells greedily; 5) emit rows in declaration column order; 6) unit tests with brute-force oracle and acceptance fixtures (3×3×3×2 unconstrained ≤ 12 cases; constrained excludes; require; all-rows-excluded edge).
   - Acceptance: 3×3×3×2 unconstrained reaches 100% pairwise coverage, verified true, ≤ 12 cases; constrained fixtures emit zero violating rows and cover all valid pairs; oracle property test passes; all-rows-excluded yields empty cases with `totalValidTuples: 0`; every emitted row is complete and in-domain.
   - verify: auto: `npm test -- generator`
