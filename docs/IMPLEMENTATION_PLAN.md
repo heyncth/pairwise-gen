@@ -60,7 +60,7 @@
   - Acceptance: CSV output with comma/quote/newline values parses back to the original values per RFC 4180; `--include-id` adds `id` 1..n first column; Markdown escapes `|` and ends with the compact summary line; header order = declaration order.
   - verify: auto: `npm test -- formatters`
 
-- [ ] **JSON formatter, `--out`, and `--no-cert`** — REQ-006, REQ-007
+- [x] **JSON formatter, `--out`, and `--no-cert`** — REQ-006, REQ-007
   - steps: 1) implement `src/core/formatters/json.ts` with fixed key order, 2-space indent, trailing newline, `cases` entries `{id, values}`; 2) omit `certificate` key when `--no-cert`; 3) implement `--out|-o` atomic file write and stdout default; 4) table formatter polish if still placeholder from tracer; 5) tests for file output and I/O errors.
   - Acceptance: JSON parses and matches GenerationResult shape; `--no-cert` removes only `certificate`; `-o file` writes file with empty stdout; unwritable path exits 2 with stderr message and no partial file; table output deterministic.
   - verify: auto: `npm test -- cli-json`
