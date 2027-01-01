@@ -26,7 +26,7 @@
   - Acceptance: every invalid case in TESTING.md § Input validation fails with a message naming the field and library throws `MatrixValidationError`; valid YAML, JSON, and JS-object inputs produce equal normalized matrices; no output written on error.
   - verify: auto: `npm test -- validate`
 
-- [ ] **Constraint engine: exclude and require** — REQ-003, REQ-001
+- [x] **Constraint engine: exclude and require** — REQ-003, REQ-001
   - steps: 1) compile validated rules in `src/core/constraints.ts`; 2) implement `isValidRow(values)` for `exclude` (AND across keys, array = OR values) and `require` (if ⇒ then); 3) implement deterministic `isExtendable(partial)` backtracking in declaration/domain order; 4) unit tests for all TESTING.md constraint cases.
   - Acceptance: all constraint evaluation and extendability tests pass; `isExtendable` returns false when no completion is valid and true with a specific first valid completion otherwise; rules with unknown references never reach evaluation (validation rejects first).
   - verify: auto: `npm test -- constraints`
