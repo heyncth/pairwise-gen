@@ -48,7 +48,7 @@
   - Acceptance: verifier on truncated suites reports the exact uncovered tuples; invalid rows (missing param, unknown value, constraint violation) appear in `invalidCases` and cover nothing; `excludedTuples` matches brute-force; stats formulas match TESTING.md; `verified` true iff both lists empty; certificate in generation is `verified: true` for all valid fixtures.
   - verify: auto: `npm test -- verifier`
 
-- [ ] **Public library API and dual ESM+CJS build** — REQ-005, REQ-011
+- [x] **Public library API and dual ESM+CJS build** — REQ-005, REQ-011
   - steps: 1) export `generatePairwise`, `verifyCoverage`, types, `MatrixValidationError` from `src/index.ts`; 2) accept `Array<{id?, values}>` and plain parameter-map cases in `verifyCoverage`; 3) ensure no mutation of inputs; 4) build smoke tests importing `dist/index.js` via ESM `import` and CJS `require`; verify `.d.ts` emitted.
   - Acceptance: ESM and CJS smoke tests call both functions successfully; TypeScript consumer typecheck passes using emitted declarations; `verifyCoverage` returns certificate for incomplete and complete suites; invalid `MatrixInput` throws `MatrixValidationError`.
   - verify: auto: `npm test -- api`
