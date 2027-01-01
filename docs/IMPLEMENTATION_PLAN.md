@@ -75,7 +75,7 @@
   - Acceptance: stats output contains all six values matching JSON stats for the same input; `--strength` respected; invalid input exits 2; no cases printed.
   - verify: runtime: `node dist/cli/index.js stats <fixture.yaml>` exits 0 and prints the six stat lines matching the JSON stats output
 
-- [ ] **CLI flag surface and error handling hardening** — REQ-007, REQ-001
+- [x] **CLI flag surface and error handling hardening** — REQ-007, REQ-001
   - steps: 1) ensure flags/aliases per TDD `--format|-f`, `--strength|-t`, `--out|-o`, `--include-id`, `--no-cert`; 2) `--strength` validation (positive integer ≥2, ≤ params); 3) unknown flag, missing argument, unknown command, missing matrix path → usage/validation error exit 2; 4) `--include-id` applies to csv/markdown only; `--no-cert` to json only; top-level error catch per TDD error strategy.
   - Acceptance: flag/alias matrix works for each format; invalid flag values exit 2 with descriptive stderr and empty stdout; no stack trace unless `DEBUG` set; `pairgen` with no args and `pairgen --help` both print usage; help exits 0. [ASSUMPTION: `--help` prints usage and exits 0]
   - verify: auto: `npm test -- cli-flags`

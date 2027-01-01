@@ -12,6 +12,23 @@ import { createGenerationResult, verifyRows } from "../core/verifier.js";
 import { loadCasesFile } from "./cases.js";
 import { CliError, loadMatrixFile } from "./load.js";
 
+const USAGE = [
+  "Usage:",
+  "  pairgen generate <matrix> [--format table|markdown|csv|json] [-f <format>]",
+  "                          [--strength <n>] [-t <n>] [--out <path>] [-o <path>]",
+  "                          [--include-id] [--no-cert]",
+  "  pairgen verify <matrix> --cases <file.csv|file.json>",
+  "  pairgen stats <matrix> [--strength <n>] [-t <n>]",
+  "  pairgen --help",
+  "",
+  "Commands:",
+  "  generate  Generate a t-way test suite from a matrix.",
+  "  verify    Verify an existing suite against the matrix.",
+  "  stats     Print reduction and coverage statistics.",
+  "  --help    Show this help and exit 0.",
+  "",
+].join("\n");
+
 function writeFileAtomic(filePath: string, content: string): void {
   const directory = path.dirname(filePath);
   const tempPath = path.join(
@@ -162,8 +179,16 @@ function runStats(args: string[]): void {
 }
 
 function run(argv: string[]): number {
+  if (argv.length === 1 && (argv[0] === "--help" || argv[0] === "-h")) {
+    process.stdout.write(USAGE);
+    return 0;
+  }
   const [command, ...args] = argv;
   switch (command) {
+    case undefined:
+      process.stderr.write(USAGE);
+      process.stderr.write("pairgen: error: missing command\n");
+      return 2;
     case "generate":
       runGenerate(args);
       return 0;
@@ -173,9 +198,7 @@ function run(argv: string[]): number {
       runStats(args);
       return 0;
     default:
-      throw command === undefined
-        ? new CliError("usage: pairgen generate <matrix>")
-        : new CliError(`unknown command '${command}'`);
+      throw new CliError(`unknown command '${command}'; run 'pairgen --help' for usage`);
   }
 }
 
@@ -191,6 +214,12 @@ try {
     process.stderr.write(`pairgen: error: ${error.message}\n`);
   } else {
     process.stderr.write(`pairgen: error: ${String(error)}\n`);
+  }
+  if (process.env.DEBUG) {
+    const stack = error instanceof Error ? error.stack : undefined;
+    if (stack !== undefined) {
+      process.stderr.write(`${stack}\n`);
+    }
   }
   exitCode = 2;
 }
